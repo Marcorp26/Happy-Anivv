@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Aesthetic Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #87d19f;
+      color: #4a9966;
+      overflow-x: hidden;
+    }
+/* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+    nav h1 { color: #2f6b4f; }
+    nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+    nav a {
+      text-decoration: none;
+      color: #2f4f3a;
+      font-weight: 500;
+    }
+
+    section {
+      padding: 80px 10%;
+    }
+
+    /* Home */
+    .home {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .home img {
+      width: 300px;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    .home-text h2 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    /* Story */
+    .story {
+      background: #e9f5ee;
+      border-radius: 30px;
+      padding: 50px;
+      line-height: 1.9;
+    }
+
+    /* Our Photo */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease;
+    }
+    .card:hover { transform: translateY(-10px); }
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    .card p {
+      padding: 15px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+     /* Scroll Animation */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px;
+      color: #5c7a6a;
+    }
+    </style>
+
+
+    <!-- Loader -->
+<body>
+    
+    <nav>
+        <h1>Our Story</h1>
+        <ul>
+        <li><a href="story.html" onclick="showPage('story')">Story</a></li>
+        <li><a href="photo.html" onclick="showPage('photo')">Our Photo</a></li>
+        </ul>
+    </nav>
+
+    <!-- STORY PAGE -->
+    <section id="story" class="page fade-up">
+        <h2>Our Story</h2>
+        <div class="story">
+        <p>
+           Betapa bahagianya aku menemukanmu di perjalanan hidup yang tidak selalu mudah. 
+           Kamu datang bukan hanya sebagai seseorang yang kucintai, tetapi sebagai rumah—tempat aku merasa diterima apa adanya. 
+           Bersamamu, aku belajar bahwa kebahagiaan tidak selalu tentang hal besar, melainkan tentang ketenangan, pengertian, dan rasa aman saat melangkah bersama. 
+           Kamu hadir di saat aku butuh, menguatkanku tanpa memaksa, dan mencintaiku tanpa syarat. Menemukanmu adalah anugerah yang tidak pernah kuanggap remeh, karena bersamamu aku ingin tumbuh dan belajar
+        </p>
+        <p>
+           Kehadiranmu memberi arti baru pada kebahagiaan. Kamu membuat hal-hal sederhana terasa istimewa, dan hari-hari biasa menjadi lebih bermakna. 
+           Saat bersamamu, aku merasa tenang—seolah tidak perlu berpura-pura menjadi siapa pun selain diriku sendiri. Kamu mengajarkanku bahwa mencintai dan dicintai adalah tentang tumbuh bersama, saling menguatkan, dan berjalan berdampingan tanpa saling meninggalkan.
+
+           Aku bersyukur dipertemukan denganmu, bukan hanya karena kebahagiaan yang kamu bawa, tetapi karena bersamamu aku ingin menjadi versi diriku yang lebih baik. 
+           Menemukanmu adalah anugerah yang tidak pernah kuanggap kebetulan, dan aku berharap setiap langkah ke depan bisa kita jalani bersama, dengan hati yang tulus dan penuh rasa syukur.
+        </p>
+        </div>
+    </section>
+    
+     <audio autoplay>
+
+<source src="aptthailand.mp3" type="audio/mp3">
+
+ </audio>
+
+      <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+
+</body>
+</html>
+
